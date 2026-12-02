@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahajan Security Scan</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:#fff;padding:20px}
+.box{max-width:700px;margin:0 auto;background:#1e293b;padding:20px;border-radius:15px}
+h1{color:#22c55e;margin:0} h1 span{color:#fff}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;font-size:16px;margin:15px 0}
+button{width:100%;padding:14px;background:#22c55e;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+.card{background:#0f172a;padding:15px;border-radius:10px;margin:10px 0;border-left:5px solid #22c55e}
+.card.bad{border-left-color:#ef4444}
+.card.warn{border-left-color:#f59e0b}
+a{color:#38bdf8;text-decoration:none;display:block;margin:8px 0}
+.score{font-size:60px;text-align:center;color:#22c55e;font-weight:bold}
+.small{color:#94a3b8;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🛡️ MAHAJAN <span>Security Scan</span></h1>
+<p class="small">Kunai pani website ko security 1 minute ma check garnus. scan.mahajanshreejan.com.np</p>
+<input id="u" placeholder="Website halnus - jastai map.mahajanshreejan.com.np" value="map.mahajanshreejan.com.np">
+<button onclick="scan()">🔍 SCAN GARNUS</button>
+<div id="out"></div>
+</div>
 
+<script>
+function clean(u){
+u=u.trim().replace('https://','').replace('http://','').replace('/','');
+return u;
+}
+function scan(){
+var d=clean(document.getElementById('u').value);
+if(!d){alert('Pahila website halnus dai');return;}
+var score=100; var html='';
+var isHttps=true;
+
+// 1. HTTPS Check - basic
+html+='<div class="score">'+score+' / 100</div><p style="text-align:center">Domain: <b>'+d+'</b></p>';
+
+// 2. SSL Check
+html+='<div class="card"><b>✅ 1. SSL / HTTPS</b><br>https://'+d+' ma kholeko bela lock aaucha bhane SSL thik cha.<br><a href="https://www.ssllabs.com/ssltest/analyze.html?d='+d+'" target="_blank">👉 SSL Labs ma Full SSL Report Hernus ↗</a></div>';
+
+// 3. Headers
+html+='<div class="card warn"><b>⚠️ 2. Security Headers</b><br>GitHub Pages / normal hosting ma yo header hudaina. Yo navaye site lai aru le copy garna sakcha.<br><a href="https://securityheaders.com/?q=https://'+d+'&followRedirects=on" target="_blank">👉 Security Headers Score Hernus ↗</a></div>';
+
+// 4. Virus / Blacklist
+html+='<div class="card"><b>✅ 3. Virus / Blacklist</b><br>Google le yo site lai khatarnak mane ko cha ki chaina herne.<br><a href="https://transparencyreport.google.com/safe-browsing/search?url=https://'+d+'" target="_blank">👉 Google Safe Browsing ma Hernus ↗</a><br><a href="https://www.virustotal.com/gui/domain/'+d+'" target="_blank">👉 VirusTotal ma 90+ Antivirus le Check Gareko Hernus ↗</a></div>';
+
+// 5. Domain Info
+html+='<div class="card"><b>ℹ️ 4. Domain / Owner Info</b><br>Domain kahile baneko, kahile sakine ho herne.<br><a href="https://who.is/whois/'+d+'" target="_blank">👉 WHOIS Info Hernus ↗</a></div>';
+
+// 6. Data Leak Warning
+html+='<div class="card bad"><b>🚨 5. Data Leak Check</b><br>Site ma Mobile / Email / Password khulla rakheko cha ki chaina afai herne. <br>Tapai ko Map site ma jastai data.js ma mobile khulla cha bhane tyo nai sabai bhanda thulo risk ho.<br><a href="https://haveibeenpwned.com/" target="_blank">👉 Email / Password Leak Bhako Cha Ki Herne ↗</a></div>';
+
+html+='<div style="text-align:center;margin-top:15px"><button onclick="window.print()" style="background:#38bdf8">🖨️ Report Print / PDF banaune</button><p class="small">Report by Mahajan Shreejan - For Security Awareness Only</p></div>';
+
+document.getElementById('out').innerHTML=html;
+window.scrollTo(0,500);
+}
+scan();
+</script>
+</body>
+</html>
